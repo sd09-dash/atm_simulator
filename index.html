@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1d292e">
+  <meta name="description" content="A screen-by-screen ATM transaction simulator that runs locally in your browser.">
+  <title>ATM Transaction Simulator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="page-header">
+      <a class="brand" href="#home" aria-label="ATM simulator home">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span>ATM <span class="brand-muted">SIMULATOR</span></span>
+      </a>
+      <div class="demo-status"><span class="status-light"></span> DEMO MODE</div>
+    </header>
+
+    <section class="welcome-copy" id="home" aria-label="Welcome">
+      <p class="eyebrow">SELF-SERVICE BANKING</p>
+      <h1>Welcome.<br><span>How can we help?</span></h1>
+      <p>This is a simulated ATM. Choose a service on the screen below.</p>
+    </section>
+
+    <section class="atm-cabinet" aria-label="ATM machine">
+      <div class="cabinet-top">
+        <div class="cabinet-brand"><span class="brand-mark small" aria-hidden="true">A</span><span>ATM <b>SERVICE TERMINAL</b></span></div>
+        <div class="machine-status"><span class="status-light"></span> READY</div>
+      </div>
+
+      <div class="bezel">
+        <div class="screen-topline">
+          <span><span class="screen-indicator"></span> SECURE SESSION</span>
+          <span>ACCOUNT &nbsp; •••• 2048</span>
+        </div>
+
+        <div class="screen-content">
+          <div class="screen-heading">
+            <p class="screen-kicker" id="screen-kicker">WELCOME</p>
+            <h2 id="screen-title" tabindex="-1">Select a service</h2>
+            <p class="screen-subtitle" id="screen-subtitle">Choose one of the options below to continue.</p>
+          </div>
+
+          <section class="screen-pane" id="menu-screen" aria-labelledby="screen-title">
+            <div class="service-options">
+              <button class="service-option" type="button" data-open-screen="balance">
+                <span class="option-number">01</span>
+                <span class="option-icon balance-icon" aria-hidden="true">▤</span>
+                <span class="option-copy"><strong>Check balance</strong><small>View your available balance</small></span>
+                <span class="option-arrow" aria-hidden="true">›</span>
+              </button>
+              <button class="service-option" type="button" data-open-screen="deposit">
+                <span class="option-number">02</span>
+                <span class="option-icon deposit-icon" aria-hidden="true">↓</span>
+                <span class="option-copy"><strong>Deposit</strong><small>Add money to your account</small></span>
+                <span class="option-arrow" aria-hidden="true">›</span>
+              </button>
+              <button class="service-option" type="button" data-open-screen="withdraw">
+                <span class="option-number">03</span>
+                <span class="option-icon withdraw-icon" aria-hidden="true">↑</span>
+                <span class="option-copy"><strong>Withdraw</strong><small>Take cash from your account</small></span>
+                <span class="option-arrow" aria-hidden="true">›</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="screen-pane" id="balance-screen" aria-labelledby="screen-title" hidden>
+            <div class="balance-panel">
+              <p>AVAILABLE BALANCE</p>
+              <strong id="balance-value" aria-live="polite">₹10,000.00</strong>
+              <div class="balance-divider"></div>
+              <div class="account-details"><span>ACCOUNT HOLDER</span><b>Demo Customer</b></div>
+              <div class="account-details"><span>ACCOUNT NUMBER</span><b>•••• •••• 2048</b></div>
+            </div>
+            <p class="screen-note"><span aria-hidden="true">✓</span> Balance inquiry complete.</p>
+            <div class="screen-actions">
+              <button class="control-button secondary" type="button" data-back-to-menu>Back to services</button>
+            </div>
+          </section>
+
+          <section class="screen-pane" id="deposit-screen" aria-labelledby="screen-title" hidden>
+            <form class="transaction-form" id="deposit-form" novalidate>
+              <div class="form-intro"><span class="service-tag deposit-tag">DEPOSIT CASH</span><span class="step-label">STEP 1 OF 2</span></div>
+              <label for="deposit-amount">Enter the amount to deposit</label>
+              <div class="amount-field"><span aria-hidden="true">₹</span><input id="deposit-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="deposit-help deposit-message"></div>
+              <p class="input-help" id="deposit-help">Type an amount or select a quick amount. Up to two decimal places.</p>
+              <div class="quick-amounts" aria-label="Quick deposit amounts">
+                <button type="button" data-fill="deposit-amount" data-amount="500">₹500</button>
+                <button type="button" data-fill="deposit-amount" data-amount="1000">₹1,000</button>
+                <button type="button" data-fill="deposit-amount" data-amount="2000">₹2,000</button>
+              </div>
+              <p class="form-message" id="deposit-message" role="status" aria-live="polite"></p>
+              <div class="screen-actions">
+                <button class="control-button secondary" type="button" data-back-to-menu>Cancel</button>
+                <button class="control-button primary" type="submit">Continue <span aria-hidden="true">→</span></button>
+              </div>
+            </form>
+          </section>
+
+          <section class="screen-pane" id="withdraw-screen" aria-labelledby="screen-title" hidden>
+            <form class="transaction-form" id="withdraw-form" novalidate>
+              <div class="form-intro"><span class="service-tag withdraw-tag">CASH WITHDRAWAL</span><span class="step-label">STEP 1 OF 2</span></div>
+              <label for="withdraw-amount">Enter the amount to withdraw</label>
+              <div class="amount-field"><span aria-hidden="true">₹</span><input id="withdraw-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="withdraw-help withdraw-message"></div>
+              <p class="input-help" id="withdraw-help">Type an amount or select a quick amount. Up to two decimal places.</p>
+              <div class="quick-amounts" aria-label="Quick withdrawal amounts">
+                <button type="button" data-fill="withdraw-amount" data-amount="500">₹500</button>
+                <button type="button" data-fill="withdraw-amount" data-amount="1000">₹1,000</button>
+                <button type="button" data-fill="withdraw-amount" data-amount="2000">₹2,000</button>
+              </div>
+              <p class="form-message" id="withdraw-message" role="status" aria-live="polite"></p>
+              <div class="screen-actions">
+                <button class="control-button secondary" type="button" data-back-to-menu>Cancel</button>
+                <button class="control-button primary" type="submit">Continue <span aria-hidden="true">→</span></button>
+              </div>
+            </form>
+          </section>
+
+          <section class="screen-pane" id="result-screen" aria-labelledby="screen-title" hidden>
+            <div class="result-mark" id="result-mark" aria-hidden="true">✓</div>
+            <p class="result-message" id="result-message">Your transaction is complete.</p>
+            <div class="receipt-card">
+              <div><span>TRANSACTION</span><b id="result-type">Deposit</b></div>
+              <div><span>AMOUNT</span><b id="result-amount">₹0.00</b></div>
+              <div><span>NEW BALANCE</span><b id="result-balance">₹10,000.00</b></div>
+              <div><span>REFERENCE</span><b id="result-reference">—</b></div>
+            </div>
+            <div class="screen-actions">
+              <button class="control-button primary" type="button" data-back-to-menu>Return to services</button>
+            </div>
+          </section>
+        </div>
+
+        <div class="screen-bottomline"><span>PLEASE FOLLOW THE ON-SCREEN INSTRUCTIONS</span><span>LANGUAGE &nbsp; EN</span></div>
+      </div>
+
+      <div class="hardware-row" aria-hidden="true">
+        <div class="hardware-slot card-slot"><span class="slot-mark">▰</span><span class="slot-label">CARD READER</span><i></i></div>
+        <div class="hardware-slot cash-slot"><span class="slot-mark">▤</span><span class="slot-label">CASH DISPENSER</span><i></i></div>
+        <div class="keypad">
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+        </div>
+        <div class="hardware-note"><span class="status-light"></span> SIMULATED TRANSACTION<br><small>NO REAL ACCOUNT CONNECTED</small></div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span>ATM TRANSACTION SIMULATOR</span>
+      <span>For learning only · No real money is used</span>
+    </footer>
+  </main>
+</body>
+</html>
